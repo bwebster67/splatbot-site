@@ -1,0 +1,10 @@
+---
+import { href, dateLabel } from '../lib/content';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entries: CollectionEntry<'progress'>[] }
+const { entries } = Astro.props;
+---
+<div class="entry-list">
+  {entries.map(entry => <a class="entry" href={href(`progress/${entry.id}/`)}><time datetime={entry.data.date.toISOString()}>{dateLabel(entry.data.date)}</time><div><h3>{entry.data.title}</h3><p>{entry.data.description}</p></div><span class="entry-label">READ ENTRY</span></a>)}
+  {!entries.length && <p class="empty-state">The first field notes will appear here as the project develops.</p>}
+</div>

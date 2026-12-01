@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/content';
+---
+<Base title="File not found" description="This SplatBot project file could not be found."><main id="main" class="container log-page"><p class="eyebrow">ERROR / 404</p><h1>File not found.</h1><p>The page may have moved, or the address may be incomplete.</p><a class="button" href={href('docs/')}>Open the documentation</a></main></Base>

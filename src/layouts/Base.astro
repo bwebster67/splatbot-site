@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import { href } from '../lib/content';
+interface Props { title: string; description: string; active?: string }
+const { title, description, active } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#eeeeee" />
+    <title>{title === 'SplatBot' ? title : `${title} / SplatBot`}</title>
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header container">
+      <a class="wordmark" href={href()} aria-label="SplatBot home">SPLATBOT<span>CAPSTONE / FIELD NOTES</span></a>
+      <nav aria-label="Main navigation">
+        <a href={href()} aria-current={active === 'home' ? 'page' : undefined}>Home</a>
+        <a href={href('docs/')} aria-current={active === 'docs' ? 'page' : undefined}>Documentation</a>
+        <a href={href('progress/')} aria-current={active === 'progress' ? 'page' : undefined}>Progress log</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer container"><span>SPLATBOT / A PROJECT BY BEN WEBSTER</span><a href="https://bwebster67.github.io/">Personal website</a><span>BUILDING, TESTING, DOCUMENTING.</span></footer>
+  </body>
+</html>

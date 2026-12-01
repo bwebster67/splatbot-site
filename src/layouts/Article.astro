@@ -1,0 +1,63 @@
+---
+import Base from './Base.astro';
+import { docs, href, dateLabel } from '../lib/content';
+import type { MarkdownHeading } from 'astro';
+interface Props { title: string; description: string; headings: MarkdownHeading[]; kind?: 'docs' | 'progress'; date?: Date }
+const { title, description, headings, kind = 'docs', date } = Astro.props;
+const pages = await docs();
+const sections = [...new Set(pages.map(page => page.data.section))];
+const toc = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+---
+<Base title={title} description={description} active={kind}>
+  <div class="docs-shell container">
+    <aside class="sidebar" aria-label="Documentation navigation"><details open><summary>DOCUMENTATION INDEX</summary><nav aria-label="Documentation"><a href={href('docs/')}>Documentation home</a>{sections.map(section => <div class="nav-group"><p>{section}</p>{pages.filter(page => page.data.section === section).map(page => <a href={href(`docs/${page.id}/`)} aria-current={Astro.url.pathname === href(`docs/${page.id}/`) ? 'page' : undefined}>{page.data.title}</a>)}</div>)}<a href={href('progress/')}>Progress log</a></nav></details></aside>
+    <main id="main" class="article-paper">
+      <div class="article-header"><p class="eyebrow">{kind === 'progress' ? 'FIELD NOTES / PROGRESS LOG' : 'PROJECT FILE / DOCUMENTATION'}</p><h1>{title}</h1><p class="lede">{description}</p>{date && <time datetime={date.toISOString()}>{dateLabel(date)}</time>}</div>
+      {toc.length > 0 && <details class="mobile-toc"><summary>On this page</summary><nav aria-label="On this page (mobile)">{toc.map(heading => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav></details>}
+      <div class="prose"><slot /></div>
+      <div class="article-end">END OF FILE / <a href={href('docs/')}>Documentation index</a></div>
+    </main>
+    <aside class="toc"><p class="eyebrow">ON THIS PAGE</p><nav aria-label="On this page">{toc.map(heading => <a class:list={{ nested: heading.depth === 3 }} href={`#${heading.slug}`}>{heading.text}</a>)}</nav></aside>
+  </div>
+</Base>
+<script>
+  const mobile = window.matchMedia('(max-width: 760px)');
+  const navigation = document.querySelector<HTMLDetailsElement>('.sidebar details');
+  const updateNavigation = () => { if (navigation) navigation.open = !mobile.matches; };
+  updateNavigation();
+  mobile.addEventListener('change', updateNavigation);
+  const blocks = document.querySelectorAll('pre:has(code.language-mermaid), pre[data-mermaid]');
+  if (blocks.length) {
+    import('mermaid').then(async ({ default: mermaid }) => {
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict', fontFamily: 'monospace' });
+      for (const [index, block] of Array.from(blocks).entries()) {
+        const source = block.textContent ?? '';
+        try {
+          const { svg } = await mermaid.render(`diagram-${index}`, source);
+          const figure = document.createElement('figure');
+          figure.className = 'mermaid-diagram';
+          figure.innerHTML = svg;
+          const details = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = 'Diagram source';
+          block.replaceWith(figure);
+          details.append(summary, block);
+          figure.append(details);
+        } catch {
+          const note = document.createElement('p');
+          note.textContent = 'Diagram could not render. Source is shown below.';
+          block.before(note);
+        }
+      }
+    }).catch(() => { /* The original code block remains readable offline. */ });
+  }
+  document.querySelectorAll('.prose table').forEach(table => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll';
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', 'Scrollable table');
+    table.before(wrapper);
+    wrapper.append(table);
+  });
+</script>

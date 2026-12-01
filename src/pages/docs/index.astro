@@ -1,0 +1,10 @@
+---
+import Article from '../../layouts/Article.astro';
+import { docs, href } from '../../lib/content';
+const pages = await docs();
+---
+<Article title="Documentation" description="A living record of the SplatBot build, from the first components to the reconstruction pipeline." headings={[{ depth: 2, slug: 'open-a-project-file', text: 'Open a project file' }, { depth: 2, slug: 'follow-the-build', text: 'Follow the build' }]}>
+  <h2 id="open-a-project-file">Open a project file</h2><p>Start with the overview, explore a subsystem, or follow the dated progress log. These reference pages will grow alongside the project.</p>
+  <div class="doc-index">{pages.map(page => <a href={href(`docs/${page.id}/`)}><span class="eyebrow">{page.data.section}</span><h3>{page.data.title}</h3><p>{page.data.description}</p></a>)}</div>
+  <h2 id="follow-the-build">Follow the build</h2><p><a href={href('progress/')}>Visit the progress log</a> for dated updates, experiments, and decisions.</p>
+</Article>

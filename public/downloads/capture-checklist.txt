@@ -1,0 +1,11 @@
+SplatBot capture checklist — template, not a completed experiment
+
+Date:
+Hardware configuration:
+Scene:
+Camera settings:
+Capture procedure:
+Image count:
+Output location:
+Observations:
+Next steps:

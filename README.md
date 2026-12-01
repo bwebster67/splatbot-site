@@ -13,6 +13,8 @@ npm run dev
 
 Open the localhost URL printed by Astro. `npm run check` validates Astro/TypeScript, `npm run build` generates `dist/`, `npm test` checks the built site, and `npm run preview` serves that production output.
 
+If startup reports **Cannot find native binding**, run `npm install --include=optional` and retry `npm run dev`. Astro's compiler and Rolldown need platform-specific optional packages; npm can omit them during installation. Keep the lockfile rather than deleting it as a first troubleshooting step.
+
 ## Writing
 
 - Copy `templates/reference.md` to `src/content/docs/<topic>.md`.

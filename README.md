@@ -25,7 +25,7 @@ If startup reports **Cannot find native binding**, run `npm install --include=op
 - Use root-relative Markdown links such as `![Robot](/media/robot.jpg)` or `[Hardware](/docs/hardware/)`. The build prefixes these with the repository path. Avoid raw HTML links with root-relative URLs, since those bypass the Markdown link transform.
 - Use fenced `mermaid` blocks for diagrams. Mermaid is bundled locally and imported only on pages with diagrams. Source remains readable without JavaScript.
 
-See the site's **Writing documentation** page for examples and details. Draft entries are excluded even in development, but their source remains accessible in the repository. Dates do not schedule publication. Renaming a published Markdown file changes its URL.
+See [Writing documentation](src/content/docs/authoring.md) in the repository for examples and details. This maintainer guide stays marked `draft: true` so it is excluded from public routes and navigation. Keep other website-maintenance instructions in repository documentation or mark them as drafts too. Draft entries are excluded even in development, but their source remains accessible in the repository. Dates do not schedule publication. Renaming a published Markdown file changes its URL.
 
 ## GitHub Pages setup
 

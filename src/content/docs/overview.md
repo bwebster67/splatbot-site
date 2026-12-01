@@ -25,4 +25,3 @@ The intended Python pipeline uses COLMAP and gsplat to turn captured images into
 
 The site structure is ready for ongoing updates. Subsystem pages contain clearly marked prompts until project-specific details are recorded.
 
-For instructions on editing these files, see [Writing documentation](/docs/authoring/).

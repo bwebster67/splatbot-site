@@ -3,6 +3,7 @@ title: Writing documentation
 description: Add pages, progress updates, images, and diagrams using ordinary Markdown.
 section: Start here
 order: 2
+draft: true
 ---
 
 ## Add a reference page

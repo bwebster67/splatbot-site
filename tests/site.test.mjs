@@ -21,6 +21,8 @@ test('every built HTML link and asset resolves beneath the configured base', asy
   }
   for await (const file of files(resolve('dist'))) {
     const html = await readFile(file, 'utf8');
+    assert.ok(!html.includes('docs/authoring/'), `${file}: Internal authoring link must not be published`);
+    assert.ok(!html.includes('Writing documentation'), `${file}: Internal authoring page must not appear in navigation`);
     for (const [, url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (!url.startsWith('/') || url.startsWith('//')) continue;
       assert.ok(url.startsWith(base), `${file}: URL outside deployment base: ${url}`);
@@ -42,8 +44,8 @@ test('built site contains working documentation and base-prefixed media', async 
   assert.ok(home.includes('A new perspective.'));
   assert.ok((await read('docs/overview/index.html')).includes(`${base}media/pipeline.svg`));
   assert.ok((await read('docs/data-capture/index.html')).includes(`${base}downloads/capture-checklist.txt`));
-  assert.ok((await read('docs/hardware/index.html')).includes('Datasheet / product'));
-  assert.ok((await read('docs/authoring/index.html')).includes('astro-code'));
+  assert.ok((await read('docs/hardware/index.html')).includes('Raspberry Pi 5'));
+  await assert.rejects(read('docs/authoring/index.html'), { code: 'ENOENT' });
   assert.ok((await read('docs/reconstruction/index.html')).includes('data-mermaid'));
   assert.ok((await read('progress/2026-11-30-documentation-foundation/index.html')).includes('type="checkbox"'));
   assert.ok((await read('404.html')).includes('File not found.'));

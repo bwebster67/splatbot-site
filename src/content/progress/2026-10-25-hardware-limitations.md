@@ -10,7 +10,7 @@ i think so! look into further and consider heavier and wider chassis
 
 ## How will a mast-equipped robot avoid going under tables?
 
-May be able to do a (likely manual) first-pass with the robot around the room with no mast to map the room, construct and then attach the mast for the construction (or have a telescoping one if you have time to get super fancy.
+May be able to do a (likely manual) first-pass with the robot around the room with no mast to map the room, construct and then attach the mast for the construction (or have a telescoping one if you have time to get super fancy.)
 
 ## Might be time to make a big decision
 

@@ -21,7 +21,7 @@ The intended Python pipeline uses COLMAP and gsplat to turn captured images into
 - [Reconstruction](/docs/reconstruction/): the image-to-scene pipeline.
 - [Progress log](/progress/): dated updates and experiments.
 
-## Documentation status
+<!-- ## Documentation status
 
-The site structure is ready for ongoing updates. Subsystem pages contain clearly marked prompts until project-specific details are recorded.
+The site structure is ready for ongoing updates. Subsystem pages contain clearly marked prompts until project-specific details are recorded. -->
 

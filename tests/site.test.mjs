@@ -47,7 +47,9 @@ test('built site contains working documentation and base-prefixed media', async 
   assert.ok((await read('docs/hardware/index.html')).includes('Raspberry Pi 5'));
   await assert.rejects(read('docs/authoring/index.html'), { code: 'ENOENT' });
   assert.ok((await read('docs/reconstruction/index.html')).includes('data-mermaid'));
-  assert.ok((await read('progress/2026-11-30-documentation-foundation/index.html')).includes('type="checkbox"'));
+  const proposal = await read('progress/2026-09-21-initial-project-proposal/index.html');
+  assert.ok(proposal.includes('Historical proposal'));
+  assert.ok(proposal.includes(`${base}downloads/2026-09-21-initial-project-proposal.pdf`));
   assert.ok((await read('404.html')).includes('File not found.'));
   // No accidental /docs or /media links without the repository prefix.
   if (base !== '/') {
@@ -65,13 +67,14 @@ test('new Markdown is discovered; drafts are excluded; missing metadata fails cl
   const build = () => run(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', output], { maxBuffer: 4 * 1024 * 1024, env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' } });
   try {
     await writeFile(topic, '---\ntitle: Verification topic\ndescription: Auto discovery example\nsection: Verification\n---\n\n## Example heading\n\nContent.\n');
-    await writeFile(update, '---\ntitle: Verification progress\ndescription: Auto discovery example\ndate: 2026-11-30\n---\n\nProgress.\n');
+    await writeFile(update, '---\ntitle: Verification progress\ndescription: Auto discovery example\ndate: 2026-11-30\n---\n\nProgress.\n\n- [x] Completed step\n');
     await writeFile(draft, '---\ntitle: SECRET DRAFT FIXTURE\ndescription: Must be excluded\nsection: Verification\ndraft: true\n---\n\nHidden.\n');
     await build();
     const index = await readFile(join(output, 'docs/index.html'), 'utf8');
     assert.ok(index.includes(`docs/${key}/`));
     assert.ok(!index.includes('SECRET DRAFT FIXTURE'));
     assert.ok((await readFile(join(output, 'progress/index.html'), 'utf8')).includes(`progress/${key}/`));
+    assert.ok((await readFile(join(output, `progress/${key}/index.html`), 'utf8')).includes('type="checkbox"'));
     assert.ok((await readFile(join(output, `docs/${key}/index.html`), 'utf8')).includes('Example heading'));
     await assert.rejects(readFile(join(output, `docs/${key}-draft/index.html`)), { code: 'ENOENT' });
     await writeFile(topic, '---\ntitle: Missing description\nsection: Verification\n---\nInvalid.\n');
